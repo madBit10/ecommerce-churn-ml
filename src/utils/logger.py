@@ -26,7 +26,7 @@ def get_logger(name:str) -> logging.Logger:
 
     logging.basicConfig(
         level=logging.INFO,
-        format="%(asctime)s - %(name)s - %(levelname)s - %(messages)s",
+        format="%(asctime)s - %(name)s - %(levelname)s - %(message)s",
         handlers=[
             logging.FileHandler("artifacts/logs/training.log"),
             logging.StreamHandler()

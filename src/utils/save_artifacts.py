@@ -4,14 +4,15 @@ from src.utils.logger import get_logger
 
 logger = get_logger(__name__)
 
-def save_artifacts(model, features, metrics: dict, config:dict):
+def save_artifacts(model, features, metrics: dict,threshold: float, config:dict):
     """
     
     Saves trained model and metrics to disk
 
     Args:
-        Pipeline: Train sklearn pipeline
+        model: model used 
         metrics: Dictionary of evaluation metrics
+        threshold: threshold cutoff
         config: Artifacts path from config.yaml
 
     """
@@ -35,3 +36,9 @@ def save_artifacts(model, features, metrics: dict, config:dict):
     with open(metrics_path, "w") as f:
         json.dump(metrics, f, indent=4)
     logger.info(f"Metrics saved at {metrics_path}")
+
+    # save chosen threshold
+    threshold_path = config["threshold_path"]                                                                                                                      
+    with open(threshold_path, "w") as f:                                                                                                                           
+        json.dump({"chosen_threshold": threshold}, f, indent=4)                                                                                                    
+    logger.info(f"Threshold saved at {threshold_path}")
