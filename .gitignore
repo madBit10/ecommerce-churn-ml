@@ -14,7 +14,8 @@ data/online_retail.csv
 
 # Artifacts — too large for GitHub                                                                                                                                                                           
 artifacts/models/
-artifacts/logs/                                                                                                                                                                                              
+artifacts/logs/ 
+artifacts/predictions/                                                                                                                                                                                             
                                                                                                                                                                                                             
 # Keep metrics visible on GitHub                                                                                                                                                                             
 !artifacts/metrics/
