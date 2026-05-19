@@ -80,6 +80,62 @@ def feature_engineer(df: pd.DataFrame, churn_window_days: int) -> tuple[pd.DataF
     return X,y
 
 
+def feature_engineer_predict(df: pd.DataFrame) -> tuple[pd.DataFrame, pd.Series]:
+
+    """                                                                                                                                                        
+    Feature engineering for prediction — no window split, no churn label.
+                                                                                                                                                                
+    Args:                                                 
+        df: cleaned transactions (output of preprocess())
+                                                                                                                                                                
+    Returns:
+        (X, customer_ids) — X is customer-level RFM features ready for the model;                                                                              
+        customer_ids is the parallel Series of Customer IDs (same row order as X).                                                                             
+    """
+
+    # snapshot date 
+
+    snapshot_date = df['InvoiceDate'].max()
+
+    logger.info(f"The snapshot date is: {snapshot_date}")
+
+    # building the rfm features from the features_df
+
+    df['Revenue'] = df['Quantity'] * df['Price']
+
+    rfm = df.groupby('Customer ID').agg(
+        Recency = ('InvoiceDate', 'max'),
+        Frequency = ('Invoice', 'nunique'),
+        Monetary = ('Revenue', 'sum')
+    ).reset_index()
+
+    # convert recency from date to days
+
+    rfm['Recency'] = (snapshot_date - rfm['Recency']).dt.days
+
+    # avg basket size
+
+    rfm['avg_basket_size'] = rfm['Monetary'] / rfm['Frequency']
+    logger.info(f"avg_basket_size — mean={rfm['avg_basket_size'].mean():.2f}, median={rfm['avg_basket_size'].median():.2f}")
+
+    # is the customer uk based
+
+    is_uk = df.groupby('Customer ID')['Country'].first().reset_index()
+    is_uk['is_uk'] = (is_uk['Country'] == 'United Kingdom').astype(int)
+
+    rfm = rfm.merge(is_uk[['Customer ID', 'is_uk']], on='Customer ID')
+
+    # splitting the customer id and the rfm features
+
+    customer_ids = rfm['Customer ID']
+    X = rfm.drop(columns=['Customer ID'])
+
+    return (X, customer_ids)
+
+
+
+
+
 
 
 

@@ -27,6 +27,7 @@ artifacts:
     metrics_path: "artifacts/metrics/metrics.json"
     logs_path: "artifacts/logs/training.log"
     threshold_path: "artifacts/metrics/chosen_threshold.json"
+    predictions_path: "artifacts/predictions/predictions.csv"
 
 target_column: "Churn"
 

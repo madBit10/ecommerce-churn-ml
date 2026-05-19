@@ -34,7 +34,7 @@ def run_training_pipeline():
 
     logger.info("Starting training pipeline...")
 
-    # step 1 - load data
+    # step 1 - load config
 
     with open("src/config/config.yaml", "r") as f:
         config = yaml.safe_load(f)

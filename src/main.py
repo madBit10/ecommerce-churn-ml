@@ -9,7 +9,7 @@
 
 import argparse
 from src.pipeline.training_pipeline import run_training_pipeline
-# from src.pipeline.prediction_pipeline import run_prediction_pipeline
+from src.pipeline.prediction_pipeline import run_prediction_pipeline
 from src.utils.logger import get_logger
 
 logger = get_logger(__name__)
@@ -42,14 +42,14 @@ def main():
         run_training_pipeline()
     elif args.predict:
         logger.info("Prediction mode selected")
-        logger.info("Yet to implement the prediction pipeline")
-        # run_prediction_pipeline(args.predict)
+        # logger.info("Yet to implement the prediction pipeline")
+        run_prediction_pipeline(args.predict)
 
     else: 
         logger.info("No mode provided. Use --train to train the model.")
         print("Usage: ")
         print(" Train:  python3 -m src.main --train")
-        # print(" Predict: python3 -m src.main --predict data/sample_input.csv")
+        print(" Predict: python3 -m src.main --predict data/sample_input.csv")
 
 if __name__ == "__main__":
     main()
